@@ -1,0 +1,11 @@
+@startuml
+	skin rose
+	skinparam shadowing false
+	skinparam componentStyle uml1
+	
+	interface "Acceso a\n Datos" as i1
+	interface "HTTP" as i2
+	component "Componente" as c1
+	i1 -r- c1
+	c1 .d.> i2 : " Hace uso "
+@enduml
