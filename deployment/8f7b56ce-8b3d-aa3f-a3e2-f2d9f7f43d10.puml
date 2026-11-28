@@ -1,0 +1,27 @@
+@startuml
+	skin rose
+	skinparam shadowing false
+	' Luis Carrillo Gutiérrez 
+	' from NomNoml sample
+
+	node "Internet Client" as n1  
+	cloud "Internet" as n2
+	node "Workstation" as n3
+	node "Printer" as n4
+	database "Database Server" as n5
+	node "LAN Client" as n6
+
+	n1 -r- n2
+	n2 - n3
+	n3 -d- n4
+	n3 - n5 : TCP/IP
+	n3 -u- n6
+@enduml
+
+/'
+[Internet Client]-[{Cloud} Internet]
+[{Cloud} Internet]-[Workstation]
+[Workstation]-[Printer]
+[Workstation]-TCP/IP-[Database Server]
+[Workstation]-[LAN Client]
+'/
