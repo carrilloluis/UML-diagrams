@@ -1,0 +1,25 @@
+@startuml
+	skin rose
+	skinparam shadowing false
+	skinparam componentStyle uml1
+	' Title non on tab?
+	' Luis Carrillo Gutiérrez
+	
+	folder "Servidor Web" as f1 {
+		component "Interfaz de\n Usuario" <<Applet>> as o1 
+		component "Control de\n Negocio" as o2 
+		component "Manejador de\n Base de Datos" as o3
+		o1 .r.> o2
+		o2 .d.> o3
+	}
+
+	folder "Servidor de Base de Datos" as f2 {
+		component "Interfaz con\n los Programas" as p1
+		component "Gestor de\n Base de Datos" as p2
+		database "Base de Datos" as p3
+		p1 .d.> p2
+		p2 .l.> p3  
+	}
+	f1 ..> f2
+
+@enduml
