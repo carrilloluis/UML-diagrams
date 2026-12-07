@@ -1,0 +1,18 @@
+@startuml
+	skin rose
+	skinparam shadowing false
+	
+	component Order as k1
+	component Customer as k2
+	component Account as k3
+	component Product as k4
+	
+	interface " " as i1
+	interface "item code" as i2
+	interface "Customer details" as i3
+	
+	k4 -- i2
+	k1 --( i2
+	k2 -- k3
+	k1 --( i3
+@enduml
