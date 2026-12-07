@@ -1,18 +1,29 @@
 @startuml
 	skin rose
 	skinparam shadowing false
-	
+	skinparam linetype polyline
+	' skinparam linetype ortho
+	' transcrpited by Luis Carrillo-Gutiérrez
+
 	component Order as k1
 	component Customer as k2
 	component Account as k3
 	component Product as k4
-	
-	interface " " as i1
-	interface "item code" as i2
+	interface "Payment" as i1
+	interface "Item code" as i2
 	interface "Customer details" as i3
-	
-	k4 -- i2
-	k1 --( i2
-	k2 -- k3
+	interface "Account\n details" as i4
+	note top of k1 : Component
+
+	k4 -l- i2
+	k1 -r-( i2
 	k1 --( i3
+	i3 -- k2
+	k2 -- k3
+	' Provided\n interface
+	k3 -l- i4
+	' no circle here, How?
+	'note "Required\n interface"
+	k1 --( i1
+	i1 <.. i4
 @enduml
