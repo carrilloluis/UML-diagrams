@@ -1,0 +1,68 @@
+@startuml
+	skin rose
+	hide circle
+	skinparam shadowing false
+	skinparam linetype ortho
+	' transcripted by Luis Carrillo-Gutiérrez
+	class Agente {
+		- código : integer
+		nombre
+		apellidos
+		dirección
+		teléfono
+	}
+	class Pedido {
+		- código
+		descripción
+		precio_unitario
+		cantidad
+		total
+		fecha
+	}
+	class Venta {
+		- código : integer
+		descripción
+		precio_unitario
+		cantidad
+		fecha
+		total
+	}
+	class Auto {
+		- código : integer
+		marca
+		modelo
+		cantidad
+		precio
+	}
+	class Proveedor {
+		- código : integer
+		nombre
+		dirección
+		teléfono
+	}
+	class Gerente {
+		- código : integer
+		nombre
+		apellidos
+		dirección
+		teléfono
+	}
+	class Cliente {
+		- código : integer
+		nombre
+		apellidos
+		dirección
+		teléfono
+	}
+
+	Agente -> Pedido
+	Proveedor -> Pedido
+	Gerente -> Proveedor
+	Gerente -> Auto
+	Gerente -> Agente
+	Gerente -> Pedido
+	Gerente -> Venta
+	Gerente -> Cliente
+	Auto -> Venta
+	Venta -> Cliente
+@enduml
