@@ -1,0 +1,22 @@
+@startuml
+	skin rose
+	skinparam shadowing false
+	skinparam polyline false
+	left to right direction
+	' transcripted by Luis, Carrillo Gutiérrez
+
+	label " " as l1
+	interface " " as i1
+	interface "Tipo de\n Transacción" as i2 
+	interface "Procesar\n Mensaje\n de Error" as i3
+	interface "+ Pedir monto\n + Descontar monto\n a la cuenta\n + Generar\n comprobante" as i4
+	interface "+ Pedir monto\n + Sumar monto\n a la cuenta\n + Generar\n comprobante" as i5
+	interface "+ Obtener saldo\n + Generar informe" as i6
+
+	l1 - i1 : Transacción\n válida ?
+	i1 -r- i2 : Sí
+	i1 -d- i3 : No
+	i2 -- i4 : Extracción
+	i2 -- i5 : Depositar
+	i2 -- i6 : Saldo
+@enduml
