@@ -1,0 +1,21 @@
+@startuml D2
+digraph G {
+    rankdir="LR";
+
+    n1 [shape=circle, label="H"]
+    n2 [shape=circle, label="T"]
+
+    n3 [shape=circle, label="H"]
+    n4 [shape=circle, label="T"]
+
+	"P1" -> {n1, n2}
+    n1 -> "HH, HT"
+    n2 -> "TT, TH"
+ 
+ 
+    "P2" -> {n3, n4}
+    n3 -> "HT, HH"
+    n4 -> "TH, TT"
+
+}
+@enduml

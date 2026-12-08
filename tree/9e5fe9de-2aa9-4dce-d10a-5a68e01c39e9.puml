@@ -1,0 +1,20 @@
+@startuml D1
+digraph G {
+	rankdir="LR";
+	n1 [shape=circle, label="1"]
+	n2 [shape=circle, label="2"]
+	n3 [shape=circle, label="3"]
+	n4 [shape=circle, label="4"]
+	
+	n5 [shape=plaintext, label="1H, 1T"]
+	n6 [shape=plaintext, label="2H, 2T"]
+	n7 [shape=plaintext, label="3H, 3T"]
+	n8 [shape=plaintext, label="4H, 4T"]
+
+	D -> {n1, n2, n3, n4} 
+	n1 -> n5 [arrowhead=none]
+	n2 -> n6
+	n3 -> n7 
+	n4 -> n8 [dir=none]
+}
+@enduml

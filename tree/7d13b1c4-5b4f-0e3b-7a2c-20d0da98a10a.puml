@@ -1,0 +1,11 @@
+@startuml sample
+digraph D {
+	rankdir="LR";
+	node [shape=circle]
+	edge [arrowhead="none"]
+	C -> {R, B, W}
+	R -> {RB, RW}
+	B -> {BR, BW}
+	W -> {WR, WB}
+}
+@enduml
