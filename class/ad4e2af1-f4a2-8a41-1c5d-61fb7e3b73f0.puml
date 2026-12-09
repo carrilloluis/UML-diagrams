@@ -1,0 +1,58 @@
+@startuml
+	skin rose
+	hide circle
+	hide empty members
+	skinparam shadowing false
+	' sample MVC
+	' transcripted by Luis Carrillo Gutiérrez 
+	class ConnectionDB {
+		+ db
+		+ user
+		+ password
+		+ url
+		+ connStr
+		--
+		+ ConnectionDB ( )
+		+ getConnection ( )
+		+ closeConnection ( )
+	}
+
+	class PersonDAO {
+		--
+		+ registerPerson ( )
+		+ searchPerson ( )
+		+ modifyPerson ( )
+		+ deletePerson ( )
+	}
+
+	class PersonVO {
+		- id
+		- name
+		- birthdate
+		- workAt
+		- phone
+		--
+		+ getId ( )
+		+ setId ( )
+	}
+
+	class BizLogic {
+		- myCoordinateur
+		--
+		+ setCoordinateur ( )
+		+ validateRegister ( )
+		+ validateSearch ( )
+		+ validateModify ( )
+		+ validateDelete ( )
+	}
+
+	class MainApp {
+		+ myLogic
+		+ myCoordinateur
+	}
+
+	ConnectionDB - PersonDAO
+	PersonDAO -d- PersonVO
+	PersonDAO - BizLogic
+	BizLogic -d- MainApp 
+@enduml
