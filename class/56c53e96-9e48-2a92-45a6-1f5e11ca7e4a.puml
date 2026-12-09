@@ -1,15 +1,20 @@
 @startuml
 	skin rose
+	skinparam shadowing false
+	hide circle
+	hide empty members
+	' Contraintes
+	' Transcripted by Luis Carrillo Gutiérrez
 
-	class Personne
+	class Personne 
 	{
-		nom : string
-		naissance : Date
-		age : int
+		+ nom : string
+		+ naissance : Date
+		/ age : int { age >= 0 }
 	}
 	class Groupe
 	{
-		théme : string
+		thème : string
 		création : Date
 	}
 	class ExpériencesPro
@@ -18,4 +23,17 @@
 		entrée : Date
 		sortie : Date
 	}
+	note "{age = diff(naissance, today)}" as n1
+
+	n1 .. Personne
+	Personne "1 " -d- "* " ExpériencesPro : { ordered }
+	' [administre] ..> [appartient] : { subset }
+	Personne "* " ---r--- "* " Groupe : appartient 
+	Groupe "* " ---l--- "1 " Personne : administre
+
+	' + l\'age est toujours positif
+	' + l\'age est calculé comme la différence entre la date de naissance et la dance d\'aujour d\'hui
+	' + l\'administrateur d\'un groupe en est membre 
+	' + On a accés aux expériences professionnelles dans l\'ordre
+	' D.Lon guet - UML
 @enduml
