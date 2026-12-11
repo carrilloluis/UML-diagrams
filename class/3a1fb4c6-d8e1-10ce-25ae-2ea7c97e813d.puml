@@ -1,0 +1,71 @@
+@startuml
+	skin rose
+	skinparam shadowing false
+	hide circle
+	hide empty members
+	' Transcripted by Luis Carrillo-Gutiérrez
+
+	class "Online Store" as c1
+	{
+		--
+		Login ( )
+		Search ( )
+		Logout ( )
+	}
+
+	class "Order" as c2
+	{
+		Customer
+		Salestax
+		Shippingfree
+		Total
+		Payment
+	}
+
+	class "Customer" as c3
+	{
+		Name
+		Customerid
+		Password
+		ShippingAddress
+		BilingAddress
+	}
+	
+	class "Item" as c4
+	{
+		Characteristics
+		Price
+	}
+
+	class "Item Order" as c5
+	{
+		Item
+		Quantity
+	}
+	
+	class "Address" as c6
+	{
+		Street
+		City
+		State
+		Country
+		PostalCode
+	}
+
+	class "Shoping Cart" as c7
+	{
+		--
+		AddItem ( )
+		Display ( )
+		Save ( )
+	}
+
+	c1 - c2
+	c1 - c3
+	c2 -> c3
+	c3 - c7
+	c2 -> c7
+	c3 o- c6
+	c2 o- c5
+	c5 -> c4
+@enduml
