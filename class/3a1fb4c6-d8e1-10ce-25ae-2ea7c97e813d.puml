@@ -1,6 +1,7 @@
 @startuml
 	skin rose
 	skinparam shadowing false
+	skinparam linetype ortho
 	hide circle
 	hide empty members
 	' Transcripted by Luis Carrillo-Gutiérrez
@@ -25,12 +26,16 @@
 	class "Customer" as c3
 	{
 		Name
-		Customerid
+		CustomerId
 		Password
 		ShippingAddress
 		BilingAddress
+		--
+		Validate ( )
+		GetCard ( )
+		Bill ( )
 	}
-	
+
 	class "Item" as c4
 	{
 		Characteristics
@@ -42,7 +47,7 @@
 		Item
 		Quantity
 	}
-	
+
 	class "Address" as c6
 	{
 		Street
@@ -60,12 +65,20 @@
 		Save ( )
 	}
 
-	c1 - c2
+	class "Search : Result" as o1 { }
+
+	c1 -d- c2
+	c2 -l-> c7
+
 	c1 - c3
 	c2 -> c3
 	c3 - c7
-	c2 -> c7
+
 	c3 o- c6
 	c2 o- c5
 	c5 -> c4
+
+	c1 - c4
+	c4 -d-o o1
+	c1 ..> o1
 @enduml
