@@ -1,6 +1,7 @@
 @startuml D1
 digraph G {
 	rankdir="LR";
+	edge [arrowhead="none"]
 	n1 [shape=circle, label="1"]
 	n2 [shape=circle, label="2"]
 	n3 [shape=circle, label="3"]
@@ -11,10 +12,17 @@ digraph G {
 	n7 [shape=plaintext, label="3H, 3T"]
 	n8 [shape=plaintext, label="4H, 4T"]
 
+	n9 [shape=plaintext, label="H1, H2, H3, H4"]
+	n10 [shape=plaintext, label="T1, T2, T3, T4"]
+
 	D -> {n1, n2, n3, n4} 
 	n1 -> n5 [arrowhead=none]
 	n2 -> n6
 	n3 -> n7 
 	n4 -> n8 [dir=none]
+	
+	C -> {H, T}
+	H -> n9
+	T -> n10
 }
 @enduml
