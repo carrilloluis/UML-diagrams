@@ -1,22 +1,41 @@
 @startuml
-	skin rose
-	skinparam shadowing false
-	skinparam polyline false
-	left to right direction
-	' transcripted by Luis, Carrillo Gutiérrez
+digraph {
+	rankdir=LR
+	node [fontsize="10"]
+	edge [arrowhead="none", fontsize="10"]
+	n1 [shape=none, label=" "]
+	n2 [shape=plain, label=" "]
+	n3 [shape=plain, label=<Tipo de<br />Transacción>]
+	n4 [shape=plain, label=<Procesar<br />Mensaje<br />de Error>]
+	n5 [shape=point]
+	n6 [shape=point]
+	n7 [shape=point]
+	l1 [shape=plain, label="Pedir monto"]
+	l2 [shape=plain, label=<Descontar monto<br /> a la cuenta>]
+	l3 [shape=plain, label="Generar comprobante"]
 
-	label " " as l1
-	interface " " as i1
-	interface "Tipo de\n Transacción" as i2 
-	interface "Procesar\n Mensaje\n de Error" as i3
-	interface "+ Pedir monto\n + Descontar monto\n a la cuenta\n + Generar\n comprobante" as i4
-	interface "+ Pedir monto\n + Sumar monto\n a la cuenta\n + Generar\n comprobante" as i5
-	interface "+ Obtener saldo\n + Generar informe" as i6
+	l4 [shape=plain, label="Pedir monto"]
+	l5 [shape=plain, label=<Sumar monto<br /> a la cuenta>]
+	l6 [shape=plain, label="Generar comprobante"]
 
-	l1 - i1 : Transacción\n válida ?
-	i1 -r- i2 : Sí
-	i1 -d- i3 : No
-	i2 -- i4 : Extracción
-	i2 -- i5 : Depositar
-	i2 -- i6 : Saldo
+	l7 [shape=plain, label="Obtener saldo"]
+	l8 [shape=plain, label="Generar informe"]
+
+	n1 -> n2 [label=<Es una<br />transacción<br />válida?>]
+	n2 -> n3 [label="Sí"]
+	n2 -> n4 [label="No"]
+	n3 -> n5 [label="Extracción"]
+	n3 -> n6 [label="Depositar"]
+	n3 -> n7 [label="Saldo"]
+	n5 -> l1
+	n5 -> l2
+	n5 -> l3
+
+	n6 -> l4
+	n6 -> l5
+	n6 -> l6
+	
+	n7 -> l7
+	n7 -> l8
+}
 @enduml
