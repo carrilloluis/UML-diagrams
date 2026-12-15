@@ -1,0 +1,49 @@
+@startuml
+	hide circle
+	skinparam shadowing false
+	skinparam linetype ortho
+
+	class "Event" as c1 {
+		+ startTime : DateTime
+		+ venue : string
+		+ registrationClosed : boolean
+		--
+		- NotifyAttendes ( )
+	} 
+
+	class "ApplicationUser" as c2 {
+		- userName : string
+		- password : string
+		+ locked : boolean
+		--
+		- suggestRandomPassword ( )
+		+ changeProfilePicture ( ) 
+	} 
+
+	class "Speaker" as c3 {
+		+ openForSpeaking : boolean
+		--
+		- callForAction ( )
+		+ applyAsSpokePerson ( )
+	}
+
+	class "Attendee" as c4 {
+		- eventAttended : number
+		--
+		- suggestEventBasedOnPreference ( )
+		+ registerForTicket ( )
+	}
+
+	class "Topic" as c5 {
+		+ title : String
+		+ sourceCodeUrl : string
+		--
+		+ downloadMaterials ( )
+	}
+
+	c1 "1 " o-d- "* " c3
+	c3 "1 " <|-d- "* " c5
+	c2 <|-- c3
+	c2 <|-- c4
+	c1 "1 " o-d- "* " c4 
+@enduml
