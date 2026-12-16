@@ -1,0 +1,82 @@
+@startuml
+	hide circle
+	skinparam monochrome true
+	skinparam classBackgroundColor transparent
+	skinparam linetype ortho
+
+	' Banking System
+	class "Bank" as c1 {
+		Name : String
+		Code : String
+		--
+		addBranch ( )
+		removeBranch ( )
+		getBranch ( )
+		getAllBranches ( )
+	}
+
+	class "Loan" as c2 {
+		Loan_No
+		Amount : double
+		Type
+		--
+		addCustomer ( )
+		prePayment ( )
+		getEMI ( )
+	}
+
+	class "Branch" as c3 {
+		Branch_Code : String
+		City : String
+		--
+		addAccount ( )
+		removeAccount ( )
+		getAccount ( )
+		addLoan ( )
+		removeLoan ( )
+		getLoan ( )
+	}
+
+	class "Account" as c4 {
+		Account_No : String
+		Balance : double
+		--
+		debitAmount ( )
+		creditAmount ( )
+		getBalance ( )
+	}
+
+	class "Savings_Account" as c5 {
+		Min_Balance : double
+		Date_of_Opening : Date
+		--
+		addCustomer ( )
+		removeCustomer ( )
+	}
+
+	class "Current_Account" as c6 {
+		Interest_Rate : double
+		Date_of_Opening : Date
+		--
+		addCustomer ( )
+		removeCustomer ( )
+	}
+
+	class "Customer" as c7 {
+		Cust_ID
+		Name : String
+		Address
+		Phone
+	}
+
+	c1 "1" *-d- " *" c3
+	c3 "1" -l- " *" c3 : ZonalHeadOffice
+	c3 "1" o--d-- " *" c2
+	
+	c3 "1" o--d-- "0..1" c4
+	c4 <|-d- c5
+	c4 <|-d- c6
+	c5 "0..1" - "1" c7
+	c6 "0..1" - "1" c7
+	c2 "0..*" - "1" c7
+@enduml

@@ -1,0 +1,15 @@
+@startuml
+	hide circle
+	hide empty members
+	' Bidirectional Association
+	' 2 objects might store each other in fields
+	class Person {
+		- owns : Book[ ]
+	}
+	class Book {
+		- owners : Person[ ]
+	}
+	' Person listing all books
+	' a Book list all people that own it
+	Person "*" --- "*" Book
+@enduml

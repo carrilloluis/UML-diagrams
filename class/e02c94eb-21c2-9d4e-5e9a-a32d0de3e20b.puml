@@ -1,0 +1,58 @@
+@startuml
+	hide circle
+	hide empty members
+
+	skinparam monochrome true
+	skinparam classBackgroundColor transparent
+	skinparam linetype ortho
+	skinparam style strictuml
+
+	class "Commande" as c1 {
+		date : Date
+		accompte : boolean
+		code : String
+		montant : double
+		--
+		traiter ( )
+		classer ( ) 
+	}
+	' classe
+	class "Client" as c2 {
+		' attributs
+		nom : String
+		adresse : String
+		--
+		' méthodes
+		debiterCompte ( )
+	}
+	class "Entrepise" as c3 {
+		limiteCredit : double
+		--
+		rappeller ( )
+		facturer ( )
+	}
+	class "Prive" as c4 {
+		NoCarteCredit : String
+	}
+	class "Employe" as c5 { }
+	class "LigneCommande" as c6 {
+		quantite : int
+		prix : double
+		disponible : boolean
+	}
+	class "Produit" as c7 { }
+
+	' nom du rôle ... command...
+	' * plusiers valeurs (à chaque commande peuvent être associées plusiers lignes de commande)
+	c1 "1" -d- " * " c6 : [ commande d'un produit]
+	' Association
+	' obligatoire (à chaque commande doit être associé un client)
+	c1 " * " -d-> "1" c2
+	' Héritage
+	c2 <|-d-  c3
+	c2 <|-d-  c4
+	' 0..1 optionel (à chaque entreprise peut-être associé 0 ou 1 employé)
+	c3 " * " -d- "0..1" c5 : représentant
+	' Orientation de l\'association : c\'est la ligne de commande qui spécifie le produit
+	c6 " * " -d-> "1" c7
+@enduml
