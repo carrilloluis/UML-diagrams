@@ -1,0 +1,15 @@
+@startuml
+	hide circle
+	hide empty members
+	' Composition - Same lifetime per both objects
+	class Person {
+		- owns : Book[ ]
+	}
+	' Electronic Book with DRM (Digital Rights Management)
+	class EBookWithDRM {
+		' cant sell the book | no change owner
+		- owner : Person
+	}
+	' No one can READ the book if person dies
+	Person "1" *--- " * " EBookWithDRM
+@enduml

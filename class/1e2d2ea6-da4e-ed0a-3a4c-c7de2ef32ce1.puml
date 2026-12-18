@@ -1,0 +1,33 @@
+@startuml
+	hide circle
+	skinparam monochrome true
+	skinparam ClassBackgroundColor white
+	skinparam shadowing false
+	' Inheritance relationships
+	' GENERALIZATION -- A extends B
+	class "Document" as c1 {
+		- authors : String [ ]
+		- date : Date
+		--
+		+ getAuthors ( ) : String [ ]
+		+ addAuthor ( name ) : void
+		+ getDate ( ) : date
+	}
+	class "Book" as c2 {
+		- title : String
+		--
+		+ getTitle ( ) : String
+	}
+	
+	class "Email" as c3 {
+		- subject : String
+		- to : String [ ]
+		--
+		+ getSubject ( ) : String
+		+ getTo ( ) : String [ ]
+	}
+	' A _book_ extends a _Document_
+	c1 <|-d- c2
+	' both inheritance fields and members from Document
+	c1 <|-d- c3
+@enduml
