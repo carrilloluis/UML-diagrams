@@ -1,0 +1,18 @@
+@startuml
+	' Aggregation -- [B] is part of [A]
+	' [A] has or owns [B]
+	hide circle
+	hide empty members
+	skinparam shadowing false
+	skinparam monochrome true
+	skinparam classBackgroundColor white
+
+	class Person {
+		- owns : Book [ ]
+	}
+	class Book {
+		- owner : Person
+	}
+
+	Person "1" o-- " * " Book
+@enduml
