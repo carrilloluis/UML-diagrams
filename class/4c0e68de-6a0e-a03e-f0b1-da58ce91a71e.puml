@@ -1,0 +1,21 @@
+@startuml
+	' Unidirectional Association
+	' [A] might store object [B] in a field
+	hide circle
+	hide empty methods
+	hide empty members
+	skinparam style strictuml
+	skinparam shadowing false
+	skinparam monochrome true
+	skinparam classBackgroundColor white
+
+	class Book
+	' People ows __books__
+	' reverse direction might not be modeled 
+	class Person {
+		- owns : Book[ ]
+	}
+	' cardinality : Book might be owned any number of people 
+	' person can own any number of books
+	Person " *" --> " *" Book
+@enduml
