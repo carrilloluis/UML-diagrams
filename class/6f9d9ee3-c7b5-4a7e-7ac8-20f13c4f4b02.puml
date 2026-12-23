@@ -1,0 +1,67 @@
+@startuml
+	hide circle
+	hide empty members
+	skinparam linetype ortho
+	skinparam monochrome true
+	skinparam classBackgroundColor white
+	skinparam nodesep 120
+	' Proposal for Inventory Management System
+	' transcripted by Luis/Carrillo/Gutiérrez
+	class "Manager" as c1 {
+		- Id : Char [ ]
+		- Name : Char
+		- PhNo : Integer
+		- Address : Char
+		--
+		+ MaintainLedger ( )
+		+ DoQualityCheck ( )
+		+ ReportToOwner ( ) 
+	}
+	class "Owner" as c2 {
+		- Id : Char [ ]
+		- Name : Char
+		--
+		+ OrderStock ( )
+		+ SellStock ( )
+		+ MakePayment ( )
+		+ ReturnStock ( )
+		+ ReportQualityIssues ( )
+		+ TrackOrders ( )
+	}
+	class "Order details" as c3 {
+		+ Id : Char [ ]
+		+ ProductId : Char [ ]
+		+ NoOfProducts : Integer
+		+ Amount : float
+		--
+		+ ShowOrderDetails ( )
+	}
+	class "Product" as c4 {
+		+ Id : Char [ ]
+		- Name : Char
+		- Price : float
+		- MgfDate : Date
+		- ExpiryDate : Date
+		--
+		+ AddProducts ( )
+		+ DeleteProduct ( )
+		+ ModifyProduct ( )
+		+ ShowProducts ( )
+	}
+	class "Supplier" as c5 {
+		- Id : Char [ ]
+		- Name : String
+		- PhNo : Integer
+		- Address : String
+		--
+		+ ReceivePayment ( )
+		+ SupplyStock ( )
+		+ TrackOrders ( )
+	}
+	
+	c1 "+1" <-d- "+1" c2 : Has
+	c2 "+1" -r- "+1..*" c3 : Tracks
+	c2 "+1" - "+1..*" c4 : Orders
+	c5 "+1" - "+1..*" c4 : Supplies
+	c3 "+1..*" - "+1" c5 : Tracks
+@enduml
