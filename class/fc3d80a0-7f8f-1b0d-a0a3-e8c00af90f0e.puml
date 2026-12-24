@@ -1,0 +1,23 @@
+@startuml
+	' Basic relations on UML
+	' __author__ = Luis/Carrillo/Gutiérrez
+	hide circle
+	hide empty members
+	skinparam monochrome true
+	skinparam classBackgroundColor white
+	skinparam linetype ortho
+	
+	class "class-A" as c1
+	class "class-B" as c2
+	' Association /directed/
+	c1 -> c2
+
+	' Self-association
+	class "PurchaseOrder" as c3
+	c3 <--- "0..1" c3 : previousOrder
+ 
+	' Simple association Billing Address/mailing address
+	class "Customer" as c4
+	class "Billing-Address" as c5
+	c4 --> c5
+@enduml
