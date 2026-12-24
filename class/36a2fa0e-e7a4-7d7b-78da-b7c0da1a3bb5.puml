@@ -1,0 +1,27 @@
+@startuml
+	' Basic relations on UML
+	' __author__ = Luis/Carrillo/Gutiérrez
+	hide circle
+	hide empty members
+	skinparam monochrome true
+	skinparam  classBackgroundColor white
+	skinparam linetype ortho
+
+	class "Class-A" as c1
+	class "Class-B" as c2
+
+	note "Association" as n1
+	'Association /has-a/
+	c1 - c2
+
+	class "Customer" as c3
+	class "Address" as c4
+	c3 -d- "0..*" c4
+
+	' Customer /use/ a Credit Card
+	class "CreditCard" as c5
+	class "Customer" as c6 {
+		- paymentCard : CreditCard [ ]
+	}
+	c5 -d- "0..*" c6
+@enduml
