@@ -1,0 +1,30 @@
+@startuml
+	' Basic relations on UML
+	' __author__ = Luis/Carrillo/Gutiérrez
+	hide circle
+	hide empty members
+	skinparam monochrome true
+	skinparam classBackgroundColor white
+	skinparam linetype ortho
+
+	class "Class-A" as c1
+	class "Class-B" as c2
+	' Generalization /is-a/
+	c1 <|- c2
+
+	class "Device" as c3
+	class "Monitor" as c4
+	c3 "1  " <|-d- c4
+	
+	class "BakeryProduct" as c5 {
+		- id: UUID
+		- name: String
+		- price: Money
+		--
+		+ changePrice(newPrice: Money): void
+		+ isAvailable(): Boolean
+	}
+	class "DailyBread" as c6 
+	' A bread *is a* Bakery Product
+	c5 "1  " <|-d- c6
+@enduml
