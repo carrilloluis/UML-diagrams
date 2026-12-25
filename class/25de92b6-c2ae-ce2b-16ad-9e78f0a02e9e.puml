@@ -1,0 +1,29 @@
+@startuml
+	' Basic relations on UML
+	' __author__ = Luis/Carrillo/Gutiérrez
+	hide circle
+	hide empty members
+	skinparam monochrome true
+	skinparam classBackgroundColor white
+	skinparam linetype ortho
+
+	' Basic relations on UML
+	class "Class-A" as c1
+	class "Class-B" as c2
+	' Dependency /depends-on/
+	c1 ..> c2
+
+	class "Printer" as c3 {
+		- model : String
+		--
+		+ Print( info : String ) : void 
+	}
+	class "PrintedPaper" as c4 {
+		- size : Tuple<Integer>
+		- data : Text
+		--
+		+ setData ( data : String )
+	}
+	' A printed paper depends on printer
+	c3 .d.> c4
+@enduml
