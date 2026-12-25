@@ -1,0 +1,17 @@
+@startuml
+	' Basic relations on UML
+	' __author__ = Luis/Carrillo/Gutiérrez
+	hide circle
+	hide empty members
+	skinparam monochrome true
+	skinparam classBackgroundColor white
+	skinparam linetype ortho
+
+	class "Interface" as c1 <<interface>>
+	class "Class-A" as c2
+	' Realization /implements/
+	c1 <|.. c2 
+
+	class "IPerson" as c3
+	class "Customer" implements c3 
+@enduml
