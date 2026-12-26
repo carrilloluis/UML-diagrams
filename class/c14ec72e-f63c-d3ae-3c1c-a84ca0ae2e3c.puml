@@ -1,0 +1,30 @@
+@startuml
+	' Basic relations on UML
+	' __author__ = Luis/Carrillo/Gutiérrez
+	hide circle
+	hide empty members
+	skinparam monochrome true
+	skinparam  classBackgroundColor white
+	skinparam linetype ortho
+
+	class "Class-A" as c1
+	class "Class-B" as c2
+
+	' Composition /composed-of/
+	c1 *- c2
+
+	class "Processor" as c3
+	class "Computer" as c4 {
+		...
+		processor : Processor
+	}
+	c4 *-d- "1" c3
+
+	class "Location" as c5
+	class "GeographicalPoint" as c6
+	c5 *-d- "1" c6
+	
+	class "Folder" as c7
+	class "File" as c8
+	c7 " 1 " *-d- " * " c8 : Parent > Child
+@enduml

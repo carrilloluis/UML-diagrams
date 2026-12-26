@@ -1,0 +1,25 @@
+@startuml
+	' Basic relations on UML
+	' __author__ = Luis/Carrillo/Gutiérrez
+	hide circle
+	hide empty members
+	skinparam monochrome true
+	skinparam classBackgroundColor white
+	skinparam linetype ortho
+
+	class "ClassA" as c1
+    class "ClassB" as c2
+	' Aggregation /part-of/
+	c1 o- c2
+
+	class "PhysicalKeyboard" as c3
+	class "Laptop" as c4 {
+		...
+		keyboard : PhysicalKeyboard
+	}
+	c4 o-- "1" c3
+
+	class "Car" as c5
+	class "Wheel" as c6
+	c5 o-d- c6 : [+Aggregation]
+@enduml
