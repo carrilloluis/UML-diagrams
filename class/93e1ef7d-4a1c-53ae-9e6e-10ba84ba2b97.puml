@@ -1,0 +1,74 @@
+@startuml
+	hide circle
+	hide empty members
+	skinparam monochrome true
+	skinparam linetype ortho
+	skinparam classBackgroundColor white
+
+	class "PurchaseOrder" as c1 {
+		comment : String
+		orderDate : Date
+		status : OrderStatus
+		<<eAttribute>> totalAmount : int
+		
+	}
+	class "Supplier" as c2 {
+		name : String
+	}
+	class "Customer" as c3 {
+		customerID : int
+	}
+	class "Item" as c4 {
+		productName : String
+		quantity : int
+		USPrice : int
+		comment : String
+		shipDate : Date
+		partNum : SKU
+		
+	}
+	class "Address" as c5 {
+		name : String
+		country : String
+	}
+	class "USAddress" as c6 {
+		street : String
+		city : String
+		state : String
+		zip : int
+	}
+	class "GlobalAddress" as c7 {
+		location : String
+	}
+	class "GlobalLocation" as c8 {
+		countryCode : int
+	}
+	enum "OrderStatus" <<enumeration>> {
+		Pending
+		BackOrder
+		Complete
+	}
+
+	class "int" <<eDataType>>
+	class "Date" <<eDataType>>
+	class "String" <<eDataType>>
+	class "SKU" <<eDataType>>
+	
+	c2 *-> " * " c3 : + customers
+	c2 *-> c1 : + orders
+	c2 " 0..1 " -> " * " c1 : + pendingOrders
+	c2 " 0..1 " -> " * " c1 : + sippedOrders
+	c1 -> " 0..1 " c1 : + previousOrder
+	c1 " 1 " *- " * " c4 : + order + items
+	c3 " 1 " - " * " c1 : + customer + orders
+	c1 *-> " 1 " c5 : + billTo 
+	c1 *-> " 0..1" c5 : + shipTo
+	c5 <|- c6
+	c5 <|- c7
+	c7 -|> c8
+@enduml
+
+
+
+
+
