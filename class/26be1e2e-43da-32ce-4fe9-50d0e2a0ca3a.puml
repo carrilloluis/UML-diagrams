@@ -1,0 +1,66 @@
+@startuml
+	' Denuncia Policial
+	hide circle
+	hide empty members
+	skinparam monochrome true
+	skinparam linetype ortho
+	skinparam classBackgroundColor white 
+
+	class "Person" as c1 {
+		- firstname : String
+		- lastname : String
+		' Picture
+		- photo : List<Photo>
+		- comunicaciones : List<MedioDeComunicacion>
+		- profiles : List<Profile>
+		--
+		+ agregarPerfil ( ):void
+		+ quitarPerfil ( indice : int ):boolean
+		+ setMedioDeComunicacion ( comunicaciones : List<MedioDeComunicacion> ):void
+		+ getMedioDeComunicacion ( ):List<MedioDeComunicacion>
+	}
+
+	class "Perfil" as c2 {
+		- tipoPerfil : int
+		- descripcion : String
+	}
+
+	' Lugar
+	class "Place" as c3 {
+		- description : String
+		- address : Address
+	}
+
+	interface "Investigable" <<interface>> {
+		+ investigar ( ): boolean 
+	}
+
+	class "Mafioso" as c4 {
+		- frequentlyPlaces : List<Place>
+		--
+		+ addPlace ( place : Place ):void
+		+ removePlace ( place : Place ):boolean
+		+ investigate ( ):boolean
+	}
+
+	' Medio de Comunicación
+	class "CommunicationMedia" {
+		- description : String
+		- tipoMedio : TipoMedio
+	}
+	
+	class "Detective" as {
+		- id : String
+		--
+		+ investigateSuspect (  ) : boolean
+	}
+	
+	class "Photo" as c {
+		pathToFile : String
+		nameFIle : String
+		size : Tuple<float,float>
+	}
+
+	c1 *---> c2 : <<composition>> 
+	c1 " " -> " " c : <<association>>
+@enduml
